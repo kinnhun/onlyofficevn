@@ -30,8 +30,6 @@ import {
   MonitorCheck,
   HelpCircle,
   Clock,
-  MousePointerClick,
-  ZoomIn,
   CreditCard,
   KeyRound,
   ShieldAlert,
@@ -271,32 +269,32 @@ export default function InstallGuideClientView() {
             {/* ═══ CỘT TRÁI: HƯỚNG DẪN VISUAL THEO TAB ═══ */}
             <div>
               {/* ───────────────────────────────────────────────────────
-                  TAB 1: HƯỚNG DẪN CHUYỂN ĐỔI MÁY (KEY MCT5 - 5 MÁY)
+                  TAB 1: HƯỚNG DẪN CÀI ĐẶT & CHUYỂN ĐỔI MÁY (KEY MCT5 - 5 MÁY)
               ─────────────────────────────────────────────────────── */}
               {activeTab === "transfer" && (
                 <div>
-                  {/* Banner Tóm tắt Đổi máy trực quan */}
+                  {/* Banner Tóm tắt ngắn gọn */}
                   <div
                     style={{
                       background: "linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%)",
                       borderRadius: "18px",
                       border: "2px solid #fde68a",
-                      padding: "18px 22px",
+                      padding: "16px 22px",
                       marginBottom: "24px",
                       display: "flex",
                       flexWrap: "wrap",
                       alignItems: "center",
                       justifyContent: "space-between",
-                      gap: "14px",
+                      gap: "12px",
                     }}
                   >
                     <div>
                       <div style={{ display: "flex", alignItems: "center", gap: "8px", color: "#92400e", fontWeight: 800, fontSize: "14px", textTransform: "uppercase" }}>
                         <RefreshCw size={18} color="#d97706" />
-                        <span>QUY TRÌNH ĐỔI MÁY RÕ RÀNG (CHỈ 2 BƯỚC):</span>
+                        <span>HƯỚNG DẪN CÀI ĐẶT &amp; ĐỔI MÁY (CHỈ 2 BƯỚC)</span>
                       </div>
-                      <div style={{ fontSize: "14.5px", color: "#78350f", marginTop: "4px", fontWeight: 600 }}>
-                        Bước 1 trên <strong>MÁY CŨ</strong> (Gỡ Key) ➔ Bước 2 trên <strong>MÁY MỚI</strong> (Nhập lại Key).
+                      <div style={{ fontSize: "14px", color: "#78350f", marginTop: "4px", fontWeight: 600 }}>
+                        <strong>Bước 1:</strong> Tải bộ cài &amp; kích hoạt trên máy mới ➔ <strong>Bước 2:</strong> Gỡ Key trên máy cũ (khi cần đổi máy).
                       </div>
                     </div>
                     <span style={{ fontSize: "12px", background: "#f59e0b", color: "#ffffff", padding: "6px 14px", borderRadius: "9999px", fontWeight: 800 }}>
@@ -304,13 +302,116 @@ export default function InstallGuideClientView() {
                     </span>
                   </div>
 
-                  {/* 2 BƯỚC ĐỔI MÁY TƯỜNG MINH */}
+                  {/* 2 BƯỚC ĐƠN GIẢN CHUẨN TỜ HƯỚNG DẪN */}
                   <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
-                    {/* BƯỚC 1: TRÊN MÁY CŨ */}
+                    {/* BƯỚC 1: TẢI BỘ CÀI & KÍCH HOẠT (ƯU TIÊN LÊN ĐẦU CHUẨN TỜ HƯỚNG DẪN) */}
+                    <div className="ig-card" style={{ borderLeft: "6px solid #16a34a", padding: "24px" }}>
+                      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "8px", marginBottom: "12px" }}>
+                        <span style={{ background: "#dcfce7", color: "#166534", fontSize: "12px", fontWeight: 800, padding: "4px 12px", borderRadius: "8px", textTransform: "uppercase" }}>
+                          BƯỚC 1: TẢI BỘ CÀI &amp; KÍCH HOẠT BẢN QUYỀN
+                        </span>
+                        <span style={{ fontSize: "12px", color: "#64748b", fontWeight: 600, display: "flex", alignItems: "center", gap: "5px" }}>
+                          <Clock size={13} color="#64748b" />
+                          <span>Thời gian: 20 giây</span>
+                        </span>
+                      </div>
+
+                      <h3 style={{ fontSize: "21px", fontWeight: 800, color: "#0f172a", margin: "0 0 16px" }}>
+                        Tải bộ cài ➔ Cài đặt phần mềm ➔ Nhập mã bản quyền
+                      </h3>
+
+                      {/* Nút tải ngay đầu bước 1 */}
+                      <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", marginBottom: "18px" }}>
+                        <a
+                          href={OFFICIAL_CHUYEN_DOI_URL}
+                          download="Setup-OnlyOffice-ChuyenDoiMay.exe"
+                          onClick={() => trackDownloadTrial("install_guide_transfer", "TẢI BỘ CÀI ĐỔI MÁY (.EXE)")}
+                          className="ig-btn-primary"
+                          style={{ padding: "14px 28px", fontSize: "14.5px", fontWeight: 800, background: "#ea580c" }}
+                        >
+                          <Download size={18} />
+                          <span>TẢI BỘ CÀI &ldquo;ĐỔI SANG MÁY MỚI&rdquo; (.EXE)</span>
+                        </a>
+
+                        <button
+                          type="button"
+                          onClick={handleCopyChuyenDoiLink}
+                          className="ig-btn-outline"
+                          style={{ padding: "12px 18px", fontSize: "13px" }}
+                        >
+                          {copiedChuyenDoiLink ? <Check size={16} color="#16a34a" /> : <Copy size={16} color="#ea580c" />}
+                          <span>{copiedChuyenDoiLink ? "Đã Copy Link Tải!" : "Copy Link Tải (.exe)"}</span>
+                        </button>
+                      </div>
+
+                      {/* 3 ý siêu gọn giống tờ hướng dẫn */}
+                      <div style={{ display: "flex", flexDirection: "column", gap: "10px", marginBottom: "18px" }}>
+                        <div style={{ display: "flex", alignItems: "flex-start", gap: "12px", padding: "12px 14px", borderRadius: "10px", background: "#f8fafc", border: "1px solid #e2e8f0" }}>
+                          <span style={{ fontSize: "15px", fontWeight: 900, color: "#ea580c", minWidth: "24px" }}>01</span>
+                          <div style={{ fontSize: "14px", color: "#1e293b", lineHeight: "1.5" }}>
+                            <strong>Tải bộ cài:</strong> Bấm nút cam ở trên để tải tệp <code>Setup-OnlyOffice-ChuyenDoiMay.exe</code>.
+                          </div>
+                        </div>
+                        <div style={{ display: "flex", alignItems: "flex-start", gap: "12px", padding: "12px 14px", borderRadius: "10px", background: "#f8fafc", border: "1px solid #e2e8f0" }}>
+                          <span style={{ fontSize: "15px", fontWeight: 900, color: "#ea580c", minWidth: "24px" }}>02</span>
+                          <div style={{ fontSize: "14px", color: "#1e293b", lineHeight: "1.5" }}>
+                            <strong>Cài đặt phần mềm:</strong> Mở tệp vừa tải và làm theo hướng dẫn trên màn hình.
+                          </div>
+                        </div>
+                        <div style={{ display: "flex", alignItems: "flex-start", gap: "12px", padding: "12px 14px", borderRadius: "10px", background: "#ecfdf5", border: "1px solid #a7f3d0" }}>
+                          <span style={{ fontSize: "15px", fontWeight: 900, color: "#16a34a", minWidth: "24px" }}>03</span>
+                          <div style={{ fontSize: "14px", color: "#065f46", lineHeight: "1.5" }}>
+                            <strong>Nhập mã bản quyền:</strong> Nhập <strong>Product Key</strong> (dạng <code>MCT5-XXXX...</code>) trên tem đi kèm để kích hoạt.
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Ảnh minh họa Tờ hướng dẫn cài đặt & đổi máy */}
+                      <div
+                        onClick={() =>
+                          setSelectedImage({
+                            src: "/images/to-huong-dan-cai-dat-va-doi-may.jpg",
+                            alt: "Tờ hướng dẫn cài đặt và đổi máy OnlyOffice 2 mặt chính hãng",
+                            caption: "Tờ hướng dẫn đi kèm sản phẩm: Tải bộ cài tại Mục 1, mở tệp và nhập Product Key để kích hoạt.",
+                          })
+                        }
+                        className="ig-image-card"
+                        style={{ maxWidth: "600px", background: "#ffffff" }}
+                      >
+                        <div className="ig-image-titlebar">
+                          <div className="ig-window-dots">
+                            <span className="ig-dot-red" />
+                            <span className="ig-dot-yellow" />
+                            <span className="ig-dot-green" />
+                          </div>
+                          <span>Huong-Dan-Cai-Dat-Va-Doi-May.jpg</span>
+                        </div>
+                        <div className="ig-image-wrapper" style={{ background: "#ffffff", padding: "12px" }}>
+                          <img
+                            src="/images/to-huong-dan-cai-dat-va-doi-may.jpg"
+                            alt="Tờ hướng dẫn cài đặt và đổi máy OnlyOffice"
+                            style={{ maxHeight: "250px" }}
+                          />
+                          <div className="ig-image-zoom-overlay">
+                            <span className="ig-zoom-pill">
+                              <Maximize2 size={14} /> BẤM PHÓNG TO
+                            </span>
+                          </div>
+                        </div>
+                        <div className="ig-image-caption" style={{ background: "#f8fafc", color: "#334155" }}>
+                          <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+                            <CreditCard size={14} color="#3b82f6" />
+                            <span><strong>Tờ hướng dẫn kèm theo:</strong> Bấm vào ảnh để phóng to xem rõ 4 bước cài đặt &amp; đổi máy.</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* BƯỚC 2: HƯỚNG DẪN ĐỔI MÁY (CHỈ CẦN KHI CHUYỂN BẢN QUYỀN TỪ MÁY CŨ SANG MÁY MỚI) */}
                     <div className="ig-card" style={{ borderLeft: "6px solid #d97706", padding: "24px" }}>
-                      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "12px" }}>
+                      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "8px", marginBottom: "12px" }}>
                         <span style={{ background: "#fef3c7", color: "#92400e", fontSize: "12px", fontWeight: 800, padding: "4px 12px", borderRadius: "8px", textTransform: "uppercase" }}>
-                          BƯỚC 1: THỰC HIỆN TRÊN MÁY TÍNH CŨ
+                          BƯỚC 2: ĐỔI SANG MÁY TÍNH KHÁC (THỰC HIỆN TRÊN MÁY CŨ)
                         </span>
                         <span style={{ fontSize: "12px", color: "#64748b", fontWeight: 600, display: "flex", alignItems: "center", gap: "5px" }}>
                           <Clock size={13} color="#64748b" />
@@ -318,34 +419,34 @@ export default function InstallGuideClientView() {
                         </span>
                       </div>
 
-                      <h3 style={{ fontSize: "21px", fontWeight: 800, color: "#0f172a", margin: "0 0 14px" }}>
-                        Mở bộ cài đặt lên ➔ Bấm nút <span style={{ color: "#d97706" }}>[GỠ KEY ĐỔI MÁY]</span>
+                      <h3 style={{ fontSize: "21px", fontWeight: 800, color: "#0f172a", margin: "0 0 16px" }}>
+                        Mở lại bộ cài ➔ Chọn <span style={{ color: "#d97706" }}>&ldquo;GỠ KEY&rdquo;</span> ➔ Kích hoạt trên máy mới
                       </h3>
 
-                      {/* Khối Thao tác & Kết quả rõ ràng */}
+                      {/* 3 ý siêu gọn giống mặt sau tờ hướng dẫn */}
                       <div style={{ display: "flex", flexDirection: "column", gap: "10px", marginBottom: "16px" }}>
-                        <div style={{ padding: "12px 14px", borderRadius: "10px", background: "#f8fafc", border: "1px solid #e2e8f0", fontSize: "14px", color: "#1e293b", lineHeight: "1.6" }}>
-                          <div style={{ display: "flex", alignItems: "center", gap: "6px", fontWeight: 800, color: "#c2410c", marginBottom: "4px" }}>
-                            <MousePointerClick size={16} color="#ea580c" />
-                            <span>Thao tác bạn cần làm:</span>
-                          </div>
-                          <div>
-                            Mở file <strong>Setup-OnlyOffice-ChuyenDoiMay.exe</strong> trên máy cũ ➔ Chuyển sang Tab 3 <em>&ldquo;Key Đổi Máy (5X)&rdquo;</em> ➔ Nhấp chuột vào nút màu đỏ <strong>&ldquo;GỠ KEY ĐỔI MÁY&rdquo;</strong> (Deactivate) và chọn <strong>Xác nhận</strong>.
-                          </div>
-                          <div style={{ marginTop: "6px", fontSize: "12.5px", color: "#64748b" }}>
-                            <em>* Ghi chú: Nếu máy cũ mất mạng, phần mềm tự sinh mã xác nhận <code>REL-XXXX-XXXX</code>. Hoặc bạn có thể truy cập mục <a href="https://onlyoffice.mercytechglobal.com/my-license" target="_blank" rel="noreferrer" style={{ color: "#d97706", fontWeight: 700, textDecoration: "underline" }}>License Của Tôi</a> bấm [Đổi máy] để giải phóng từ xa.</em>
+                        <div style={{ display: "flex", alignItems: "flex-start", gap: "12px", padding: "12px 14px", borderRadius: "10px", background: "#f8fafc", border: "1px solid #e2e8f0" }}>
+                          <span style={{ fontSize: "15px", fontWeight: 900, color: "#d97706", minWidth: "24px" }}>01</span>
+                          <div style={{ fontSize: "14px", color: "#1e293b", lineHeight: "1.5" }}>
+                            <strong>Mở lại bộ cài:</strong> Sử dụng tệp <code>Setup-OnlyOffice-ChuyenDoiMay.exe</code> đã tải trước đó trên máy cũ (hoặc tải lại ở Bước 1).
                           </div>
                         </div>
+                        <div style={{ display: "flex", alignItems: "flex-start", gap: "12px", padding: "12px 14px", borderRadius: "10px", background: "#f8fafc", border: "1px solid #e2e8f0" }}>
+                          <span style={{ fontSize: "15px", fontWeight: 900, color: "#d97706", minWidth: "24px" }}>02</span>
+                          <div style={{ fontSize: "14px", color: "#1e293b", lineHeight: "1.5" }}>
+                            <strong>Chọn &ldquo;Gỡ Key&rdquo;:</strong> Trên bộ cài, nhấn nút <strong>Gỡ Key</strong> và xác nhận để giải phóng bản quyền khỏi máy cũ.
+                          </div>
+                        </div>
+                        <div style={{ display: "flex", alignItems: "flex-start", gap: "12px", padding: "12px 14px", borderRadius: "10px", background: "#ecfdf5", border: "1px solid #a7f3d0" }}>
+                          <span style={{ fontSize: "15px", fontWeight: 900, color: "#16a34a", minWidth: "24px" }}>03</span>
+                          <div style={{ fontSize: "14px", color: "#065f46", lineHeight: "1.5" }}>
+                            <strong>Cài đặt &amp; kích hoạt lại trên máy mới:</strong> Tải bộ cài ở Bước 1 trên máy mới và nhập lại đúng Product Key đã cấp để tiếp tục sử dụng.
+                          </div>
+                        </div>
+                      </div>
 
-                        <div style={{ padding: "12px 14px", borderRadius: "10px", background: "#ecfdf5", border: "1px solid #a7f3d0", fontSize: "14px", color: "#065f46", lineHeight: "1.6" }}>
-                          <div style={{ display: "flex", alignItems: "center", gap: "6px", fontWeight: 800, color: "#166534", marginBottom: "4px" }}>
-                            <MonitorCheck size={16} color="#16a34a" />
-                            <span>Hiện tượng trên màn hình:</span>
-                          </div>
-                          <div>
-                            Màn hình sẽ hiển thị: <em>&ldquo;Đã giải phóng bản quyền thành công! Bạn có thể mang Key MCT5 sang máy tính mới để kích hoạt (Còn X lượt chuyển máy).&rdquo;</em>
-                          </div>
-                        </div>
+                      <div style={{ marginBottom: "16px", fontSize: "12.5px", color: "#64748b" }}>
+                        <em>* Hoặc bạn có thể giải phóng bản quyền từ xa tại mục <a href="https://onlyoffice.mercytechglobal.com/my-license" target="_blank" rel="noreferrer" style={{ color: "#d97706", fontWeight: 700, textDecoration: "underline" }}>License Của Tôi</a>.</em>
                       </div>
 
                       {/* Ảnh minh họa gỡ key thành công */}
@@ -354,7 +455,7 @@ export default function InstallGuideClientView() {
                           setSelectedImage({
                             src: "/images/bo-cai-go-key-thanh-cong.jpg",
                             alt: "Giao diện gỡ key đổi máy thành công OnlyOffice",
-                            caption: "Giao diện bộ cài khi bấm [GỠ KEY ĐỔI MÁY]: Terminal thông báo giải phóng bản quyền thành công.",
+                            caption: "Giao diện bộ cài khi bấm [Gỡ Key]: Thông báo giải phóng bản quyền thành công.",
                           })
                         }
                         className="ig-image-card"
@@ -381,115 +482,7 @@ export default function InstallGuideClientView() {
                           </div>
                         </div>
                         <div className="ig-image-caption" style={{ background: "#fef3c7", color: "#78350f" }}>
-                          <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-                            <ZoomIn size={14} color="#d97706" />
-                            <span><strong>Bấm vào ảnh để phóng to:</strong> Xem thông báo giải phóng bản quyền thành công trên bộ cài.</span>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* BƯỚC 2: TRÊN MÁY MỚI (MỤC 2 CHUẨN XÁC THEO ẢNH USER YÊU CẦU) */}
-                    <div className="ig-card" style={{ borderLeft: "6px solid #16a34a", padding: "24px" }}>
-                      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "12px" }}>
-                        <span style={{ background: "#dcfce7", color: "#166534", fontSize: "12px", fontWeight: 800, padding: "4px 12px", borderRadius: "8px", textTransform: "uppercase" }}>
-                          BƯỚC 2: THỰC HIỆN TRÊN MÁY TÍNH MỚI
-                        </span>
-                        <span style={{ fontSize: "12px", color: "#64748b", fontWeight: 600, display: "flex", alignItems: "center", gap: "5px" }}>
-                          <Clock size={13} color="#64748b" />
-                          <span>Thời gian: 20 giây</span>
-                        </span>
-                      </div>
-
-                      <h3 style={{ fontSize: "21px", fontWeight: 800, color: "#0f172a", margin: "0 0 14px" }}>
-                        Tải bộ cài ➔ Nhập lại mã Key ➔ Bấm <span style={{ color: "#16a34a" }}>[KÍCH HOẠT]</span>
-                      </h3>
-
-                      {/* Khối Thao tác & Kết quả rõ ràng */}
-                      <div style={{ display: "flex", flexDirection: "column", gap: "10px", marginBottom: "16px" }}>
-                        <div style={{ padding: "14px 16px", borderRadius: "10px", background: "#f8fafc", border: "1px solid #e2e8f0", fontSize: "14px", color: "#1e293b", lineHeight: "1.6" }}>
-                          <div style={{ display: "flex", alignItems: "center", gap: "6px", fontWeight: 800, color: "#c2410c", marginBottom: "6px" }}>
-                            <Sparkles size={16} color="#ea580c" />
-                            <span>Thao tác bạn cần làm:</span>
-                          </div>
-                          <div style={{ display: "flex", flexDirection: "column", gap: "6px", marginTop: "4px" }}>
-                            <div>• Mở máy tính mới lên, nhấp vào nút cam bên dưới để tải bộ cài.</div>
-                            <div>• Mở file vừa tải lên ➔ Chọn tab <strong>&ldquo;Key Bản Quyền Online&rdquo;</strong> (hoặc <strong>&ldquo;Key Đổi Máy&rdquo;</strong>).</div>
-                            <div>• Dán lại đúng dãy mã Key MCT5 (dạng <code>MCT5-XXXX...</code>) rồi bấm nút <strong>&ldquo;KÍCH HOẠT LẠI BẢN QUYỀN&rdquo;</strong> (hoặc <strong>&ldquo;CÀI ĐẶT MÁY MỚI&rdquo;</strong>).</div>
-                          </div>
-                        </div>
-
-                        <div style={{ padding: "14px 16px", borderRadius: "10px", background: "#ecfdf5", border: "1px solid #a7f3d0", fontSize: "14px", color: "#065f46", lineHeight: "1.6" }}>
-                          <div style={{ display: "flex", alignItems: "center", gap: "6px", fontWeight: 800, color: "#166534", marginBottom: "6px" }}>
-                            <MonitorCheck size={16} color="#16a34a" />
-                            <span>Hiện tượng trên màn hình:</span>
-                          </div>
-                          <div>
-                            Thanh tiến trình chạy 100%. Phần mềm tự động xuất biểu tượng Word, Excel ra Desktop và tự động mở lên cho bạn soạn thảo ngay!
-                          </div>
-                        </div>
-                      </div>
-
-                      <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", marginBottom: "16px" }}>
-                        <a
-                          href={OFFICIAL_CHUYEN_DOI_URL}
-                          download="Setup-OnlyOffice-ChuyenDoiMay.exe"
-                          onClick={() => trackDownloadTrial("install_guide_transfer", "TẢI BỘ CÀI CHO MÁY MỚI (.EXE)")}
-                          className="ig-btn-primary"
-                          style={{ padding: "14px 28px", fontSize: "14.5px", fontWeight: 800, background: "#ea580c" }}
-                        >
-                          <Download size={18} />
-                          <span>TẢI BỘ CÀI CHO MÁY MỚI (.EXE)</span>
-                        </a>
-
-                        <button
-                          type="button"
-                          onClick={handleCopyChuyenDoiLink}
-                          className="ig-btn-outline"
-                          style={{ padding: "12px 18px", fontSize: "13px" }}
-                        >
-                          {copiedChuyenDoiLink ? <Check size={16} color="#16a34a" /> : <Copy size={16} color="#ea580c" />}
-                          <span>{copiedChuyenDoiLink ? "Đã Copy Link Tải!" : "Copy Link Tải (.exe)"}</span>
-                        </button>
-                      </div>
-
-                      {/* Ảnh minh họa Thẻ Key Cứng MCT5 */}
-                      <div
-                        onClick={() =>
-                          setSelectedImage({
-                            src: "/images/to-huong-dan-cai-dat-va-doi-may.jpg",
-                            alt: "Tờ hướng dẫn cài đặt và đổi máy OnlyOffice 2 mặt chính hãng",
-                            caption: "Mã Key trên thẻ cứng: Nhập lại dãy mã này trên máy mới để kích hoạt vĩnh viễn.",
-                          })
-                        }
-                        className="ig-image-card"
-                        style={{ maxWidth: "600px", background: "#ffffff" }}
-                      >
-                        <div className="ig-image-titlebar">
-                          <div className="ig-window-dots">
-                            <span className="ig-dot-red" />
-                            <span className="ig-dot-yellow" />
-                            <span className="ig-dot-green" />
-                          </div>
-                          <span>The-Key-Cung-MCT5.jpg</span>
-                        </div>
-                        <div className="ig-image-wrapper" style={{ background: "#ffffff", padding: "12px" }}>
-                          <img
-                            src="/images/to-huong-dan-cai-dat-va-doi-may.jpg"
-                            alt="Thẻ cứng OnlyOffice & Tờ hướng dẫn đổi máy"
-                            style={{ maxHeight: "250px" }}
-                          />
-                          <div className="ig-image-zoom-overlay">
-                            <span className="ig-zoom-pill">
-                              <Maximize2 size={14} /> BẤM PHÓNG TO
-                            </span>
-                          </div>
-                        </div>
-                        <div className="ig-image-caption" style={{ background: "#f8fafc", color: "#334155" }}>
-                          <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-                            <CreditCard size={14} color="#3b82f6" />
-                            <span><strong>Mã Key trên thẻ cứng:</strong> Nhập lại dãy mã này trên máy mới để kích hoạt vĩnh viễn.</span>
-                          </div>
+                          <span><strong>Bấm vào ảnh để phóng to:</strong> Giao diện thông báo giải phóng bản quyền thành công trên bộ cài.</span>
                         </div>
                       </div>
                     </div>
