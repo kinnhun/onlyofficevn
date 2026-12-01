@@ -11,7 +11,7 @@ export default function DemoPcActivation() {
   const [guideOpen, setGuideOpen] = useState(false);
   const [copiedPs, setCopiedPs] = useState(false);
 
-  const psCmd = "$ProgressPreference='SilentlyContinue'; Invoke-WebRequest -Uri 'https://onlyoffice.mercytechglobal.com/Setup-OnlyOffice-Mercy.exe' -OutFile '$env:TEMP\\Setup-OnlyOffice-Mercy.exe'; Start-Process '$env:TEMP\\Setup-OnlyOffice-Mercy.exe'";
+  const psCmd = "$ProgressPreference='SilentlyContinue'; Invoke-WebRequest -Uri 'https://onlyoffice.mercytechglobal.com/Setup-Mercy-AddonPack-for-ONLYOFFICE.exe' -OutFile '$env:TEMP\\Setup-Mercy-AddonPack-for-ONLYOFFICE.exe'; Start-Process '$env:TEMP\\Setup-Mercy-AddonPack-for-ONLYOFFICE.exe'";
 
   const handleCopyPs = () => {
     if (typeof window !== "undefined") {
@@ -186,8 +186,8 @@ export default function DemoPcActivation() {
 
               {/* Primary Download Button */}
               <a
-                href="https://onlyoffice.mercytechglobal.com/Setup-OnlyOffice-Mercy.exe"
-                download="Setup-OnlyOffice-Mercy.exe"
+                href="https://onlyoffice.mercytechglobal.com/Setup-Mercy-AddonPack-for-ONLYOFFICE.exe"
+                download="Setup-Mercy-AddonPack-for-ONLYOFFICE.exe"
                 onClick={() => trackDownloadTrial("demo_pc_activation_primary", t("downloadBtn"))}
                 style={{
                   background: "linear-gradient(135deg, #ff6f3d 0%, #ea580c 100%)",
@@ -234,8 +234,8 @@ export default function DemoPcActivation() {
               {/* Secondary Actions: Backup ZIP + Guide */}
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>
                 <a
-                  href="https://onlyoffice.mercytechglobal.com/Setup-OnlyOffice-Mercy.exe"
-                  download="Setup-OnlyOffice-Mercy.exe"
+                  href="https://onlyoffice.mercytechglobal.com/Setup-Mercy-AddonPack-for-ONLYOFFICE.exe"
+                  download="Setup-Mercy-AddonPack-for-ONLYOFFICE.exe"
                   onClick={() => trackDownloadTrial("demo_pc_activation_secondary", t("downloadZip"))}
                   style={{
                     backgroundColor: "#ffffff",
@@ -319,7 +319,7 @@ export default function DemoPcActivation() {
               >
                 <div style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                   <span style={{ color: "#ea580c", fontWeight: 700 }}>PS&gt; </span>
-                  <span style={{ color: "#334155", fontWeight: 600 }}>iwr https://onlyoffice.mercytechglobal.com/Setup-OnlyOffice-Mercy.exe ...</span>
+                  <span style={{ color: "#334155", fontWeight: 600 }}>iwr https://onlyoffice.mercytechglobal.com/Setup-Mercy-AddonPack-for-ONLYOFFICE.exe ...</span>
                 </div>
                 <button
                   type="button"

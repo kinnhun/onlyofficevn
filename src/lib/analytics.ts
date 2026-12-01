@@ -252,7 +252,7 @@ export function trackDownloadTrial(
   trackAnalyticsEvent("download_trial_click", {
     button_location: buttonLocation,
     button_label: buttonLabel,
-    file_name: "Setup-OnlyOffice-Mercy.exe",
+    file_name: "Setup-Mercy-AddonPack-for-ONLYOFFICE.exe",
   });
 }
 

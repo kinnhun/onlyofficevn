@@ -64,8 +64,8 @@ export default function FloatingTrialButton() {
     trackDownloadTrial(source, isVi ? "Tải Bản Dùng Thử" : "Download Trial");
 
     const link = document.createElement("a");
-    link.href = "https://onlyoffice.mercytechglobal.com/Setup-OnlyOffice-Mercy.exe";
-    link.download = "Setup-OnlyOffice-Mercy.exe";
+    link.href = "https://onlyoffice.mercytechglobal.com/Setup-Mercy-AddonPack-for-ONLYOFFICE.exe";
+    link.download = "Setup-Mercy-AddonPack-for-ONLYOFFICE.exe";
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -319,11 +319,11 @@ export default function FloatingTrialButton() {
                   <>
                     Mở thư mục <strong>Downloads</strong>, tìm file{" "}
                     <code style={{ background: "#e2e8f0", padding: "2px 6px", borderRadius: "4px" }}>
-                      Setup-OnlyOffice-Mercy.exe
+                      Setup-Mercy-AddonPack-for-ONLYOFFICE.exe
                     </code>
                   </>
                 ) : (
-                  <>Open your <strong>Downloads</strong> folder and locate <code>Setup-OnlyOffice-Mercy.exe</code></>
+                  <>Open your <strong>Downloads</strong> folder and locate <code>Setup-Mercy-AddonPack-for-ONLYOFFICE.exe</code></>
                 )}
               </div>
             </div>

@@ -291,8 +291,8 @@ export default function DemoHero() {
         <div className="demo-hero-action-container">
           {/* Primary Action Button: DÙNG THỬ 7 NGÀY (PC) - Big, Orange, On Top */}
           <a
-            href="https://onlyoffice.mercytechglobal.com/Setup-OnlyOffice-Mercy.exe"
-            download="Setup-OnlyOffice-Mercy.exe"
+            href="https://onlyoffice.mercytechglobal.com/Setup-Mercy-AddonPack-for-ONLYOFFICE.exe"
+            download="Setup-Mercy-AddonPack-for-ONLYOFFICE.exe"
             onClick={() => trackDownloadTrial("demo_hero_banner", "Dùng Thử 7 Ngày (PC) - Tải & Dùng Thử Ngay")}
             className="demo-hero-cta-btn"
           >
