@@ -153,7 +153,7 @@ export default async function HuongDanCaiDatSeoPage({
         tool: [
           {
             "@type": "HowToTool",
-            name: "Setup-OnlyOffice-Mercy.exe (Bộ cài đặt đồ họa tự động)",
+            name: "Setup-Mercy-AddonPack-for-ONLYOFFICE.exe (Bộ cài đặt đồ họa tự động)",
           },
         ],
         step: [
@@ -166,8 +166,8 @@ export default async function HuongDanCaiDatSeoPage({
           },
           {
             "@type": "HowToStep",
-            name: "Bước 02: Tải bộ cài đặt Setup-OnlyOffice-Mercy.exe",
-            text: "Nhấp vào nút Tải Bộ Cài Đặt (.exe) dung lượng ~5.2 MB về thư mục Downloads của máy tính.",
+            name: "Bước 02: Tải bộ cài đặt Setup-Mercy-AddonPack-for-ONLYOFFICE.exe",
+            text: "Nhấp vào nút Tải Bộ Cài Đặt (.exe) dung lượng ~3.9 MB về thư mục Downloads của máy tính.",
             url: "https://onlyofficevietnam.com/huong-dan-cai-dat#step-2",
           },
           {

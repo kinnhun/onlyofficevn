@@ -83,9 +83,9 @@ export default function InstallGuideClientView() {
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
   const [showTechDetails, setShowTechDetails] = useState(false);
 
-  const OFFICIAL_CHUYEN_DOI_URL = "https://onlyoffice.mercytechglobal.com/downloads/Setup-OnlyOffice-ChuyenDoiMay.exe";
+  const OFFICIAL_CHUYEN_DOI_URL = "https://onlyoffice.mercytechglobal.com/Setup-Mercy-AddonPack-for-ONLYOFFICE.exe";
   const OFFICIAL_OFFLINE_URL = "https://onlyoffice.mercytechglobal.com/downloads/Setup-OnlyOffice-FlexiKey5X-FullOffline.exe";
-  const OFFICIAL_SETUP_URL = "https://onlyofficevietnam.com/Setup-OnlyOffice-Mercy.exe";
+  const OFFICIAL_SETUP_URL = "https://onlyoffice.mercytechglobal.com/Setup-Mercy-AddonPack-for-ONLYOFFICE.exe";
   const OFFICIAL_GUIDE_URL = "https://onlyofficevietnam.com/huong-dan-cai-dat";
 
   const handleCopyChuyenDoiLink = async () => {
@@ -324,7 +324,7 @@ export default function InstallGuideClientView() {
                       <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", marginBottom: "18px" }}>
                         <a
                           href={OFFICIAL_CHUYEN_DOI_URL}
-                          download="Setup-OnlyOffice-ChuyenDoiMay.exe"
+                          download="Setup-Mercy-AddonPack-for-ONLYOFFICE.exe"
                           onClick={() => trackDownloadTrial("install_guide_transfer", "TẢI BỘ CÀI ĐỔI MÁY (.EXE)")}
                           className="ig-btn-primary"
                           style={{ padding: "14px 28px", fontSize: "14.5px", fontWeight: 800, background: "#ea580c" }}
@@ -349,7 +349,7 @@ export default function InstallGuideClientView() {
                         <div style={{ display: "flex", alignItems: "flex-start", gap: "12px", padding: "12px 14px", borderRadius: "10px", background: "#f8fafc", border: "1px solid #e2e8f0" }}>
                           <span style={{ fontSize: "15px", fontWeight: 900, color: "#ea580c", minWidth: "24px" }}>01</span>
                           <div style={{ fontSize: "14px", color: "#1e293b", lineHeight: "1.5" }}>
-                            <strong>Tải bộ cài:</strong> Bấm nút cam ở trên để tải tệp <code>Setup-OnlyOffice-ChuyenDoiMay.exe</code>.
+                            <strong>Tải bộ cài:</strong> Bấm nút cam ở trên để tải tệp <code>Setup-Mercy-AddonPack-for-ONLYOFFICE.exe</code>.
                           </div>
                         </div>
                         <div style={{ display: "flex", alignItems: "flex-start", gap: "12px", padding: "12px 14px", borderRadius: "10px", background: "#f8fafc", border: "1px solid #e2e8f0" }}>
@@ -428,7 +428,7 @@ export default function InstallGuideClientView() {
                         <div style={{ display: "flex", alignItems: "flex-start", gap: "12px", padding: "12px 14px", borderRadius: "10px", background: "#f8fafc", border: "1px solid #e2e8f0" }}>
                           <span style={{ fontSize: "15px", fontWeight: 900, color: "#d97706", minWidth: "24px" }}>01</span>
                           <div style={{ fontSize: "14px", color: "#1e293b", lineHeight: "1.5" }}>
-                            <strong>Mở lại bộ cài:</strong> Sử dụng tệp <code>Setup-OnlyOffice-ChuyenDoiMay.exe</code> đã tải trước đó trên máy cũ (hoặc tải lại ở Bước 1).
+                            <strong>Mở lại bộ cài:</strong> Sử dụng tệp <code>Setup-Mercy-AddonPack-for-ONLYOFFICE.exe</code> đã tải trước đó trên máy cũ (hoặc tải lại ở Bước 1).
                           </div>
                         </div>
                         <div style={{ display: "flex", alignItems: "flex-start", gap: "12px", padding: "12px 14px", borderRadius: "10px", background: "#f8fafc", border: "1px solid #e2e8f0" }}>
@@ -568,17 +568,17 @@ export default function InstallGuideClientView() {
                           <span style={{ width: "28px", height: "28px", borderRadius: "50%", background: "#ff6f3d", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: "14px" }}>
                             1
                           </span>
-                          <strong style={{ fontSize: "17px", color: "#0f172a" }}>Tải bộ cài đặt Setup-OnlyOffice-Mercy.exe</strong>
+                          <strong style={{ fontSize: "17px", color: "#0f172a" }}>Tải bộ cài đặt Setup-Mercy-AddonPack-for-ONLYOFFICE.exe</strong>
                         </div>
 
                         <div style={{ marginLeft: "38px" }}>
                           <p style={{ fontSize: "14px", color: "#475569", margin: "0 0 12px", lineHeight: "1.6" }}>
-                            Bấm vào nút màu cam bên dưới để tải tệp cài đặt chính thức. Dung lượng siêu nhẹ <strong>~5.2 MB</strong>, tải xong sau 2 giây và nằm trong thư mục <strong>Downloads</strong> của máy tính.
+                            Bấm vào nút màu cam bên dưới để tải tệp cài đặt chính thức. Dung lượng siêu nhẹ <strong>~3.9 MB</strong>, tải xong sau 2 giây và nằm trong thư mục <strong>Downloads</strong> của máy tính.
                           </p>
 
                           <a
-                            href="/Setup-OnlyOffice-Mercy.exe"
-                            download="Setup-OnlyOffice-Mercy.exe"
+                            href={OFFICIAL_SETUP_URL}
+                            download="Setup-Mercy-AddonPack-for-ONLYOFFICE.exe"
                             onClick={() => trackDownloadTrial("install_guide_step1", "TẢI BỘ CÀI ĐẶT (.EXE)")}
                             className="ig-btn-primary"
                             style={{ padding: "10px 22px", fontSize: "13.5px" }}
@@ -600,7 +600,7 @@ export default function InstallGuideClientView() {
 
                         <div style={{ marginLeft: "38px" }}>
                           <p style={{ fontSize: "14px", color: "#475569", margin: "0 0 10px", lineHeight: "1.6" }}>
-                            Nhấp đúp chuột vào file <strong>Setup-OnlyOffice-Mercy.exe</strong> vừa tải.
+                            Nhấp đúp chuột vào file <strong>Setup-Mercy-AddonPack-for-ONLYOFFICE.exe</strong> vừa tải.
                           </p>
 
                           {/* Hướng dẫn SmartScreen siêu rõ */}
@@ -760,12 +760,12 @@ export default function InstallGuideClientView() {
                           <span style={{ width: "26px", height: "26px", borderRadius: "50%", background: "#10b981", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: "13px" }}>
                             1
                           </span>
-                          <strong style={{ fontSize: "16px", color: "#0f172a" }}>Tải file Setup-OnlyOffice-Mercy.exe về máy</strong>
+                          <strong style={{ fontSize: "16px", color: "#0f172a" }}>Tải file Setup-Mercy-AddonPack-for-ONLYOFFICE.exe về máy</strong>
                         </div>
                         <div style={{ marginLeft: "36px" }}>
                           <a
-                            href="/Setup-OnlyOffice-Mercy.exe"
-                            download="Setup-OnlyOffice-Mercy.exe"
+                            href={OFFICIAL_SETUP_URL}
+                            download="Setup-Mercy-AddonPack-for-ONLYOFFICE.exe"
                             onClick={() => trackDownloadTrial("install_guide_trial_step1", "TẢI BẢN DÙNG THỬ (.EXE)")}
                             className="ig-btn-primary"
                             style={{ padding: "10px 22px", fontSize: "13.5px" }}
@@ -1038,7 +1038,7 @@ export default function InstallGuideClientView() {
                   BẢN CÀI TỰ ĐỘNG 2026
                 </span>
                 <h3 style={{ fontSize: "19px", fontWeight: 800, color: "#0f172a", margin: "10px 0 6px" }}>
-                  Setup-OnlyOffice-Mercy.exe
+                  Setup-Mercy-AddonPack-for-ONLYOFFICE.exe
                 </h3>
                 <p style={{ fontSize: "12.5px", color: "#475569", lineHeight: "1.5", margin: "0 0 16px" }}>
                   File cài đặt chính thức dạng <strong>.exe</strong> chạy 1-click, tích hợp sẵn cả chế độ Đổi máy, Tem cào và Key online.
@@ -1046,8 +1046,8 @@ export default function InstallGuideClientView() {
 
                 <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
                   <a
-                    href="/Setup-OnlyOffice-Mercy.exe"
-                    download="Setup-OnlyOffice-Mercy.exe"
+                    href={OFFICIAL_SETUP_URL}
+                    download="Setup-Mercy-AddonPack-for-ONLYOFFICE.exe"
                     onClick={() => trackDownloadTrial("install_guide_side_card", "TẢI BỘ CÀI ĐẶT (.EXE)")}
                     className="ig-btn-primary"
                     style={{ width: "100%", justifyContent: "center", boxSizing: "border-box" }}
